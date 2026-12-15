@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react'
 import { coinPresets } from '../coin/data/coinPresets'
-import type { CoinPreset, CoinFace } from '../coin/types'
+import type { CoinFace, CoinPreset } from '../coin/types'
+import { PixelIcon } from './PixelIcon'
 
 interface SettingsDrawerProps {
     isOpen: boolean
@@ -15,143 +17,187 @@ interface SettingsDrawerProps {
     onReset: () => void
 }
 
+const sectionTitle = 'font-display text-[1.75rem] leading-none text-maiz'
+const inputClass =
+    'px-frame w-full bg-noche-baja px-3 py-2.5 text-lana placeholder:text-lana-suave/70 focus:outline-none focus-visible:[--frame:var(--color-maiz)]'
+
 export function SettingsDrawer({
-    isOpen,
-    onClose,
-    activePreset,
-    onSelectPreset,
-    isChallengeMode,
-    onToggleChallengeMode,
-    challenges,
-    onChallengeChange,
-    launchCount,
-    history,
-    onReset
+    isOpen, onClose, activePreset, onSelectPreset, isChallengeMode, onToggleChallengeMode,
+    challenges, onChallengeChange, launchCount, history, onReset,
 }: SettingsDrawerProps) {
-    if (!isOpen) return null
+    const closeRef = useRef<HTMLButtonElement>(null)
+
+    // Al abrir, el foco va al botón de cerrar; Escape cierra el panel.
+    useEffect(() => {
+        if (!isOpen) return
+        closeRef.current?.focus()
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose()
+        }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [isOpen, onClose])
 
     return (
         <>
             <div
-                className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity"
                 onClick={onClose}
+                className={`drawer-backdrop fixed inset-0 z-40 bg-tinta/70 transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                aria-hidden="true"
             />
 
-            <aside className="fixed right-0 top-0 z-50 h-full w-80 bg-bg-elevated p-6 shadow-2xl border-l border-border flex flex-col overflow-y-auto">
-                <div className="flex items-center justify-between mb-8">
-                    <h2 className="text-xl font-bold text-text uppercase tracking-wider">Configuración</h2>
-                    <button
-                        onClick={onClose}
-                        className="text-text-muted hover:text-accent transition-colors text-2xl"
-                        aria-label="Cerrar configuración"
-                    >
-                        ×
-                    </button>
-                </div>
+            <aside
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="titulo-configuracion"
+                inert={!isOpen}
+                className={`drawer-panel fixed right-0 top-0 z-50 flex h-dvh w-full max-w-sm bg-noche-alta transition-transform duration-200 ease-[steps(5,end)] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+            >
+                {/* Borde tejido del panel */}
+                <div className="franja-vertical h-full shrink-0" aria-hidden="true" />
 
-                {/* Selector de Monedas */}
-                <div className="flex flex-col gap-4 mb-8">
-                    <h3 className="font-mono text-sm text-text-muted">Diseño de Moneda</h3>
-                    <div className="flex flex-col gap-2">
-                        {coinPresets.map((preset) => (
-                            <button
-                                key={preset.id}
-                                onClick={() => onSelectPreset(preset)}
-                                className={`flex items-center justify-between p-3 rounded-lg border-2 transition-all ${activePreset.id === preset.id
-                                        ? 'border-accent bg-surface'
-                                        : 'border-transparent bg-bg hover:bg-surface'
-                                    }`}
-                            >
-                                <span className="text-text font-medium">{preset.label}</span>
-                                <div
-                                    className="w-6 h-6 rounded-full border border-border shadow-inner"
-                                    style={{ backgroundColor: preset.material.color }}
-                                />
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Modo Retos */}
-                <div className="flex flex-col gap-4 border-t border-border pt-6 mb-8">
-                    <div className="flex items-center justify-between">
-                        <h3 className="font-mono text-sm text-text-muted">Modo Retos</h3>
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex items-center justify-between gap-4 px-6 pb-4 pt-6">
+                        <h2 id="titulo-configuracion" className="font-display text-[2.25rem] leading-none text-lana">
+                            Configuración
+                        </h2>
                         <button
-                            onClick={onToggleChallengeMode}
-                            className={`w-12 h-6 rounded-full transition-colors relative ${isChallengeMode ? 'bg-accent' : 'bg-border'}`}
-                            aria-label="Alternar modo retos"
+                            ref={closeRef}
+                            type="button"
+                            onClick={onClose}
+                            className="flex h-11 w-11 shrink-0 items-center justify-center text-lana-suave hover:text-magenta"
+                            aria-label="Cerrar configuración"
                         >
-                            <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-all ${isChallengeMode ? 'left-7' : 'left-1'}`} />
+                            <PixelIcon name="cerrar" size={18} />
                         </button>
                     </div>
 
-                    {isChallengeMode && (
-                        <div className="flex flex-col gap-4 mt-2">
-                            <div className="flex flex-col gap-1">
-                                <label htmlFor="challenge-cara" className="text-sm text-text font-medium">Cara</label>
-                                <input
-                                    id="challenge-cara"
-                                    type="text"
-                                    value={challenges.cara}
-                                    onChange={(e) => onChallengeChange('cara', e.target.value)}
-                                    placeholder="Ej: Invitar la cena"
-                                    className="bg-bg border border-border rounded p-2 text-sm text-text focus:outline-none focus:border-accent"
-                                />
+                    <div className="flex-1 space-y-9 overflow-y-auto px-6 pb-8 pt-2">
+                        {/* Diseño de moneda */}
+                        <section className="space-y-4">
+                            <h3 className={sectionTitle}>Diseño de moneda</h3>
+                            <div className="grid grid-cols-3 gap-4 px-1">
+                                {coinPresets.map(preset => {
+                                    const selected = preset.id === activePreset.id
+                                    return (
+                                        <button
+                                            key={preset.id}
+                                            type="button"
+                                            onClick={() => onSelectPreset(preset)}
+                                            aria-pressed={selected}
+                                            className={`px-frame flex flex-col items-center gap-2 px-2 pb-2.5 pt-3 text-[0.95rem] leading-tight ${selected
+                                                ? 'bg-lana text-tinta [--frame:var(--color-maiz)]'
+                                                : 'bg-noche-baja text-lana hover:[--frame:var(--color-lana-suave)]'}`}
+                                        >
+                                            <PixelIcon
+                                                name="moneda"
+                                                size={30}
+                                                colors={{
+                                                    x: preset.pixel.ink,
+                                                    a: preset.pixel.mid,
+                                                    b: preset.pixel.light,
+                                                    d: preset.pixel.dark,
+                                                }}
+                                            />
+                                            <span>{preset.label}</span>
+                                        </button>
+                                    )
+                                })}
                             </div>
-                            <div className="flex flex-col gap-1">
-                                <label htmlFor="challenge-sello" className="text-sm text-text font-medium">Sello</label>
-                                <input
-                                    id="challenge-sello"
-                                    type="text"
-                                    value={challenges.sello}
-                                    onChange={(e) => onChallengeChange('sello', e.target.value)}
-                                    placeholder="Ej: Lavar los platos"
-                                    className="bg-bg border border-border rounded p-2 text-sm text-text focus:outline-none focus:border-accent"
-                                />
-                            </div>
-                        </div>
-                    )}
-                </div>
+                        </section>
 
-                {/* Historial y Estadísticas */}
-                <div className="flex flex-col gap-4 border-t border-border pt-6">
-                    <div className="flex items-center justify-between">
-                        <h3 className="font-mono text-sm text-text-muted">Estadísticas</h3>
-                        <span className="font-mono text-sm text-text bg-surface px-3 py-1 rounded-full border border-border">
-                            Total: {launchCount}
-                        </span>
-                    </div>
-
-                    <div className="flex flex-col gap-1 mt-2">
-                        <span className="text-xs text-text-muted mb-1">Últimos lanzamientos:</span>
-                        {history.length === 0 ? (
-                            <span className="text-sm text-text-muted italic">Sin lanzamientos</span>
-                        ) : (
-                            <div className="flex flex-wrap gap-2">
-                                {history.map((face, i) => (
+                        {/* Modo retos */}
+                        <section className="space-y-4">
+                            <div className="flex items-center justify-between gap-4">
+                                <div className="space-y-1">
+                                    <h3 className={sectionTitle}>Modo retos</h3>
+                                    <p className="text-base text-lana-suave">Cada cara de la moneda trae su reto.</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    role="switch"
+                                    aria-checked={isChallengeMode}
+                                    aria-label="Alternar modo retos"
+                                    onClick={onToggleChallengeMode}
+                                    className={`px-frame relative h-8 w-16 shrink-0 ${isChallengeMode ? 'bg-verde' : 'bg-noche-baja'}`}
+                                >
                                     <span
-                                        key={i}
-                                        className={`text-xs font-bold px-2 py-1 rounded border ${face === 'cara'
-                                                ? 'bg-accent/20 border-accent/30 text-accent'
-                                                : 'bg-transparent border-border text-text-muted'
-                                            }`}
-                                    >
-                                        {face === 'cara' ? 'C' : 'S'}
-                                    </span>
-                                ))}
+                                        className={`absolute top-1 h-6 w-6 transition-[left] duration-100 ease-[steps(2,end)] ${isChallengeMode ? 'left-9 bg-lana' : 'left-1 bg-lana-suave'}`}
+                                    />
+                                </button>
                             </div>
-                        )}
-                    </div>
-                </div>
 
-                {/* Botón de Restablecer */}
-                <div className="mt-auto pt-8">
-                    <button
-                        onClick={onReset}
-                        className="w-full py-2 rounded-lg border-2 border-red-900/50 text-red-500 font-medium text-sm hover:bg-red-900/20 transition-colors"
-                    >
-                        Restablecer todo
-                    </button>
+                            {isChallengeMode && (
+                                <div className="space-y-4 px-1">
+                                    <label className="block space-y-2">
+                                        <span className="flex items-center gap-2 text-base text-lana">
+                                            <PixelIcon name="sol" size={14} className="text-maiz" /> Si sale cara
+                                        </span>
+                                        <input
+                                            id="challenge-cara"
+                                            className={inputClass}
+                                            value={challenges.cara}
+                                            onChange={e => onChallengeChange('cara', e.target.value)}
+                                            placeholder="Ej: Invitar la cena"
+                                        />
+                                    </label>
+                                    <label className="block space-y-2">
+                                        <span className="flex items-center gap-2 text-base text-lana">
+                                            <PixelIcon name="rombo" size={14} className="text-maiz" /> Si sale sello
+                                        </span>
+                                        <input
+                                            id="challenge-sello"
+                                            className={inputClass}
+                                            value={challenges.sello}
+                                            onChange={e => onChallengeChange('sello', e.target.value)}
+                                            placeholder="Ej: Lavar los platos"
+                                        />
+                                    </label>
+                                </div>
+                            )}
+                        </section>
+
+                        {/* Estadísticas */}
+                        <section className="space-y-4">
+                            <div className="flex items-end justify-between gap-4">
+                                <h3 className={sectionTitle}>Estadísticas</h3>
+                                <p className="text-base text-lana-suave">
+                                    Total{' '}
+                                    <span className="font-display text-[2rem] leading-none text-lana tabular-nums">{launchCount}</span>
+                                </p>
+                            </div>
+
+                            <div className="space-y-2">
+                                <p className="text-base text-lana-suave">Últimos lanzamientos</p>
+                                {history.length === 0 ? (
+                                    <p className="text-base text-lana-suave">Sin lanzamientos todavía.</p>
+                                ) : (
+                                    <ol className="flex flex-wrap gap-3 px-1 pt-1">
+                                        {history.map((face, i) => (
+                                            <li
+                                                key={i}
+                                                className={`px-frame flex h-9 w-9 items-center justify-center ${face === 'cara' ? 'bg-maiz text-tinta' : 'bg-verde text-lana'}`}
+                                                title={face === 'cara' ? 'Cara' : 'Sello'}
+                                            >
+                                                <PixelIcon name={face === 'cara' ? 'sol' : 'rombo'} size={20} />
+                                                <span className="sr-only">{face === 'cara' ? 'Cara' : 'Sello'}</span>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                )}
+                            </div>
+                        </section>
+                    </div>
+
+                    <div className="px-6 pb-8 pt-2">
+                        <button
+                            type="button"
+                            onClick={onReset}
+                            className="px-frame w-full bg-noche-baja py-2.5 text-magenta [--frame:var(--color-magenta)] hover:bg-magenta hover:text-lana"
+                        >
+                            Restablecer todo
+                        </button>
+                    </div>
                 </div>
             </aside>
         </>

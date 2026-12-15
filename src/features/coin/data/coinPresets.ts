@@ -9,6 +9,7 @@ export const coinPresets: CoinPreset[] = [
             cara: { glyph: 'C', accent: '#5a3a1a' },
             sello: { glyph: 'S', accent: '#5a3a1a' },
         },
+        pixel: { light: '#ffe58a', mid: '#f5b82e', dark: '#b8731c', ink: '#5e2c0c' },
     },
     {
         id: 'plata',
@@ -18,6 +19,7 @@ export const coinPresets: CoinPreset[] = [
             cara: { glyph: 'C', accent: '#333333' },
             sello: { glyph: 'S', accent: '#333333' },
         },
+        pixel: { light: '#f6f7fb', mid: '#c3c9d6', dark: '#7d8698', ink: '#2f3547' },
     },
     {
         id: 'bronce',
@@ -27,6 +29,7 @@ export const coinPresets: CoinPreset[] = [
             cara: { glyph: 'C', accent: '#2b1d12' },
             sello: { glyph: 'S', accent: '#2b1d12' },
         },
+        pixel: { light: '#f2ac6c', mid: '#c8703a', dark: '#8a4422', ink: '#3e1a0a' },
     },
 ]
 
