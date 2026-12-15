@@ -76,70 +76,17 @@ components:
 
 # Design System: Lanza la moneda
 
-## Overview
-
-**Norte creativo: la manta tejida.** El pixel art de esta app nace del telar, no de la máquina recreativa: cada hilo de un aguayo es un píxel. La moneda cae sobre una manta extendida en la mesa y toda la interfaz está hecha del mismo material: fondo índigo con sarga, franjas de colores saturados con rombos escalonados y contornos de tinta sin difuminar.
-
-La escena 3D se dibuja de verdad en píxeles (lienzo a baja resolución ampliado sin suavizado), así que la moneda conserva su animación completa: gira, salta, golpea la manta, sacude la escena y suena.
-
-Rasgos clave:
-- Píxeles nítidos en todo: lienzo, texturas, iconos, marcos y tipografía.
-- Paleta de aguayo comprometida, sin grises neutros.
-- Movimiento por pasos (`steps()`), como una animación de sprites; la moneda es la única pieza con movimiento continuo.
-
-## Colors
-
-Estrategia de paleta completa: el índigo es el suelo y cuatro colores de tejido hacen trabajos concretos.
-
-- **Noche** es el fondo de la página, con una sarga diagonal (`/textures/tejido.svg`) un tono más clara.
-- **Noche alta** pinta paneles y botones de icono; **noche baja** pinta campos y huecos hundidos.
-- **Lana** es el texto principal; **lana suave** el secundario sobre índigo.
-- **Maíz** es la acción y el resultado: botón LANZAR, texto "¡SALIÓ…!", títulos de sección.
-- **Magenta** es el estado de alerta y el hover de los botones de icono; también abre y cierra las franjas.
-- **Verde** marca lo activado (interruptor de retos) y los lanzamientos que salieron sello.
-- **Naranja** vive solo en las franjas y en el relleno de los iconos.
-
-**La regla del hilo.** Ningún color nuevo entra sin existir en la manta. Si hace falta un tono, se toma de la paleta de `pixelArt.ts` (`MANTA`), que comparte valores con `@theme`.
-
-## Typography
-
-- **Jersey 10** (títulos, resultado, botón LANZAR, títulos de sección): pixelada, alta y condensada; lleva una sombra dura de 4 px en tinta.
-- **Pixelify Sans** (todo el texto de interfaz): pixelada y legible desde 15 px.
-- Ambas se autoalojan en `public/fonts/` (subconjunto latino, que cubre el español).
-
-**La regla del píxel entero.** Las ligaduras están desactivadas (`font-variant-ligatures: none`) porque la "fi" de Pixelify se dibuja rota, y el suavizado de fuentes está apagado.
-
-## Layout
-
-Una sola pantalla en columna: franja tejida superior, cabecera (título centrado, botón de ajustes a la derecha), escena 3D (56 % del alto, mínimo 340 px), resultado y LANZAR, franja tejida inferior. En móvil el título se alinea a la izquierda para caber en una línea. El ritmo de espaciado es múltiplo de 4 px, la unidad del píxel de arte.
-
-El panel de configuración entra por la derecha (ancho máximo 384 px) con una franja tejida vertical en su borde.
-
-## Elevation & Depth
-
-No hay sombras difuminadas. La profundidad se construye con:
-- **Marcos de píxel** (`.px-frame`): cuatro sombras sólidas de 4 px que dejan las esquinas escalonadas.
-- **Canto de ficha** (`.px-button`): un borde inferior extra que desaparece al pulsar; el botón baja 4 px.
-- **Sombra de la moneda** sobre la manta: un disco de tinta translúcido que se encoge cuando la moneda sube.
-
-## Shapes
-
-Todo es rectangular con esquinas escalonadas; no hay radios. La moneda es la única forma redonda y se dibuja con 40 segmentos para que su borde se lea en píxeles.
-
-## Components
-
-- **Botón LANZAR**: ficha de maíz con contorno y canto; deshabilitado pasa a lila apagado.
-- **Botón de icono** (ajustes): cuadrado de 48 px en noche alta, hover magenta.
-- **Interruptor de retos**: pista de 64 × 32 px; el bloque salta en dos pasos.
-- **Selector de moneda**: tres fichas con una moneda pixelada en la paleta de cada preset; la activa en lana con marco de maíz.
-- **Fichas de historial**: cuadrados de 36 px, sol en maíz (cara) o rombo en verde (sello), con texto solo para lectores de pantalla.
-- **Iconos**: `PixelIcon` dibuja SVG desde mapas de 10 × 10 caracteres (`sol`, `rombo`, `ajustes`, `cerrar`, `moneda`).
-
-## Do's and Don'ts
-
-- Hazlo: dibuja cualquier icono o textura nueva píxel a píxel (mapa de caracteres o canvas con `NearestFilter`).
-- Hazlo: usa `steps()` en las transiciones de interfaz y respeta `prefers-reduced-motion`.
-- Hazlo: mantén la moneda entre 3 y 6 píxeles de pantalla por píxel de arte (`PixelFit`).
-- No: sombras con desenfoque, degradados, cristal ni esquinas redondeadas.
-- No: emojis o caracteres Unicode como iconos.
-- No: tocar la lógica del lanzamiento para un cambio visual; el resultado se decide antes de la animación.
+<!-- impeccable:design-map -->
+Name: Lanza la moneda
+Colors: primary: maiz #ffcb3d; secondary: magenta #e0306f; tertiary: verde #1fa06e; neutral: noche #1b1440
+Fonts: Jersey 10 (display, result, title); Pixelify Sans (body)
+Type sizes: display 3.25rem, result 4.25rem, title 1.75rem, body 1.0625rem
+Spacing: px 4px, sm 8px, md 16px, lg 24px, xl 36px
+Radius: none 0px
+Elevation:
+- Marcos de píxel: .px-frame
+- Canto de ficha: .px-button
+- Sombra de la moneda sobre la manta: un disco de tinta translúcido que se encoge cuando la moneda sube.
+Components (7): Botón LANZAR, Botón de icono, Interruptor de retos, Selector de moneda, Fichas de historial, Iconos, Campo de reto
+Map: public/fonts/
+Full: .impeccable/design-full.md (read a section when you need its detail)
