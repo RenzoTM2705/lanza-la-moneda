@@ -1,30 +1,21 @@
-import { Text } from '@react-three/drei'
-import type { CoinFaceSymbol } from '../types'
+import type { Texture } from 'three'
 
 interface CoinFaceProps {
-    symbol: CoinFaceSymbol
+    texture: Texture
     radius: number
     facing: 'front' | 'back'
     thickness: number
 }
 
-export function CoinFace({ symbol, radius, facing, thickness }: CoinFaceProps) {
-    // El texto se coloca justo por encima/debajo de la cara
-    const yOffset = facing === 'front' ? (thickness / 2 + 0.01) : -(thickness / 2 + 0.01)
-    // Rotamos para que mire hacia arriba (front) o hacia abajo (back)
+// Cara de la moneda: un disco con la textura pixelada (sol o rombo).
+export function CoinFace({ texture, radius, facing, thickness }: CoinFaceProps) {
+    const yOffset = facing === 'front' ? thickness / 2 + 0.002 : -(thickness / 2 + 0.002)
     const rotationX = facing === 'front' ? -Math.PI / 2 : Math.PI / 2
 
     return (
-        <group position={[0, yOffset, 0]} rotation={[rotationX, 0, 0]}>
-            <Text
-                position={[0, 0, 0.002]}
-                fontSize={radius * 0.7}
-                color={symbol.accent}
-                anchorX="center"
-                anchorY="middle"
-            >
-                {symbol.glyph}
-            </Text>
-        </group>
+        <mesh position={[0, yOffset, 0]} rotation={[rotationX, 0, 0]}>
+            <circleGeometry args={[radius, 40]} />
+            <meshBasicMaterial map={texture} toneMapped={false} />
+        </mesh>
     )
 }
