@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: Lanza la moneda",
+  "extensions": {
+    "colorMeta": {
+      "noche": { "role": "neutral", "displayName": "Noche índigo" },
+      "maiz": { "role": "primary", "displayName": "Amarillo maíz" },
+      "magenta": { "role": "secondary", "displayName": "Magenta de aguayo" },
+      "verde": { "role": "tertiary", "displayName": "Verde de aguayo" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Jersey 10", "purpose": "Título, resultado y botón LANZAR." },
+      "body": { "displayName": "Pixelify Sans", "purpose": "Todo el texto de interfaz." }
+    },
+    "shadows": [
+      { "name": "px-frame", "value": "0 -4px 0 0 var(--frame), 0 4px 0 0 var(--frame), -4px 0 0 0 var(--frame), 4px 0 0 0 var(--frame)", "purpose": "Marco de píxel con esquinas escalonadas." },
+      { "name": "px-text-shadow", "value": "0 4px 0 #120c2c", "purpose": "Sombra dura del texto grande." }
+    ],
+    "motion": [
+      { "name": "result-pop", "value": "320ms steps(4, end)", "purpose": "Entrada del resultado." },
+      { "name": "drawer", "value": "200ms steps(5, end)", "purpose": "Entrada del panel de configuración." }
+    ],
+    "breakpoints": [{ "name": "sm", "value": "640px" }]
+  },
+  "components": [
+    {
+      "name": "Botón LANZAR",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: ficha de maíz que se hunde 4 px al pulsar.",
+      "html": "<button class=\"ds-lanzar\">LANZAR</button>",
+      "css": ".ds-lanzar { font-family: 'Jersey 10', sans-serif; font-size: 40px; line-height: 1; letter-spacing: .08em; background: #ffcb3d; color: #120c2c; border: 0; padding: 6px 40px 8px; box-shadow: 0 -4px 0 0 #120c2c, -4px 0 0 0 #120c2c, 4px 0 0 0 #120c2c, 0 4px 0 0 #c98d0c, 0 8px 0 0 #120c2c; cursor: pointer; } .ds-lanzar:hover { background: #ffd966; } .ds-lanzar:focus-visible { outline: 4px solid #ffcb3d; outline-offset: 6px; } .ds-lanzar:active { transform: translateY(4px); box-shadow: 0 -4px 0 0 #120c2c, -4px 0 0 0 #120c2c, 4px 0 0 0 #120c2c, 0 4px 0 0 #120c2c; }"
+    },
+    {
+      "name": "Campo de reto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Texto del reto para cada cara.",
+      "html": "<input class=\"ds-input\" placeholder=\"Ej: Invitar la cena\">",
+      "css": ".ds-input { font-family: 'Pixelify Sans', sans-serif; font-size: 16px; background: #120c2c; color: #f6ead2; border: 0; padding: 10px 12px; box-shadow: 0 -4px 0 0 #120c2c, 0 4px 0 0 #120c2c, -4px 0 0 0 #120c2c, 4px 0 0 0 #120c2c; caret-color: #ffcb3d; } .ds-input:focus-visible { outline: none; box-shadow: 0 -4px 0 0 #ffcb3d, 0 4px 0 0 #ffcb3d, -4px 0 0 0 #ffcb3d, 4px 0 0 0 #ffcb3d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La manta tejida",
+    "overview": "El pixel art de esta app nace del telar, no de la máquina recreativa: cada hilo de un aguayo es un píxel.",
+    "rules": [
+      { "name": "La regla del hilo", "body": "Ningún color nuevo entra sin existir en la manta.", "section": "colors" },
+      { "name": "La regla del píxel entero", "body": "Las ligaduras están desactivadas y el suavizado de fuentes apagado.", "section": "typography" }
+    ],
+    "dos": ["Dibuja cualquier icono o textura nueva píxel a píxel.", "Usa steps() en las transiciones de interfaz y respeta prefers-reduced-motion."],
+    "donts": ["Sombras con desenfoque, degradados, cristal ni esquinas redondeadas.", "Emojis o caracteres Unicode como iconos."]
+  }
+}

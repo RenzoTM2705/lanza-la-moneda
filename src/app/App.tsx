@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Title } from '../features/ui/Title'
+import { PixelIcon } from '../features/ui/PixelIcon'
 import { SettingsDrawer } from '../features/ui/SettingsDrawer'
 import { CoinScene } from '../features/coin/components/CoinScene'
 import { coinPresets, defaultCoinPreset } from '../features/coin/data/coinPresets'
@@ -68,22 +69,27 @@ export default function App() {
     }
 
     return (
-        <main className="flex min-h-screen flex-col items-center px-6 py-10 relative overflow-hidden">
+        <main className="relative flex min-h-dvh flex-col overflow-hidden">
+            {/* Borde tejido superior */}
+            <div className="franja w-full shrink-0" aria-hidden="true" />
 
-            <header className="w-full max-w-5xl flex justify-between items-center">
-                <div className="w-10" />
+            <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 pt-5 sm:px-8">
+                <div className="hidden h-12 w-12 shrink-0 sm:block" aria-hidden="true" />
                 <Title />
                 <button
+                    type="button"
                     onClick={() => setIsDrawerOpen(true)}
-                    className="w-10 h-10 flex items-center justify-center text-text-muted hover:text-accent transition-colors text-2xl"
+                    className="px-button flex h-12 w-12 shrink-0 items-center justify-center bg-noche-alta text-lana hover:bg-magenta"
+                    style={{ ['--ledge' as string]: 'var(--color-tinta)' }}
                     aria-label="Abrir configuración"
                 >
-                    ⚙
+                    <PixelIcon name="ajustes" size={24} colors={{ a: 'var(--color-maiz)' }} />
                 </button>
             </header>
 
-            <section className="relative flex w-full max-w-5xl flex-1 items-center justify-center">
-                <div className="h-[420px] w-full sm:h-[520px] md:h-[600px]">
+            {/* La manta y la moneda */}
+            <section className="relative mx-auto flex w-full max-w-6xl flex-1 items-center justify-center">
+                <div className="h-[56dvh] min-h-[340px] w-full">
                     <CoinScene
                         preset={activePreset}
                         flipRequest={flipRequest}
@@ -92,31 +98,51 @@ export default function App() {
                 </div>
             </section>
 
-            <footer className="flex w-full max-w-5xl flex-col items-center gap-6 pt-6 h-32">
-                <div className="text-center min-h-[60px] flex flex-col items-center justify-center">
-                    {result && (
-                        <>
-                            <span className="text-2xl font-bold text-accent uppercase tracking-widest">
-                                ¡Salió {result}!
-                            </span>
-                            {isChallengeMode && (
-                                <span className="text-lg font-medium text-text mt-1 bg-surface px-4 py-1 rounded-full border border-border">
+            {/* Resultado y lanzamiento */}
+            <footer className="mx-auto flex w-full max-w-5xl flex-col items-center gap-5 px-5 pb-8 sm:px-8">
+                <div className="flex min-h-[5.5rem] flex-col items-center justify-center gap-3 text-center" aria-live="polite">
+                    {result ? (
+                        <div key={launchCount} className="result-pop flex flex-col items-center gap-3">
+                            <p className="flex items-center gap-3 font-display text-[3.25rem] leading-none text-maiz px-text-shadow sm:text-[4.25rem]">
+                                <PixelIcon
+                                    name={result === 'cara' ? 'sol' : 'rombo'}
+                                    size={36}
+                                    className="text-maiz"
+                                    colors={{ a: 'var(--color-naranja)' }}
+                                />
+                                <span>¡SALIÓ {result.toUpperCase()}!</span>
+                            </p>
+                            {isChallengeMode && challenges[result] && (
+                                <p className="px-frame max-w-md bg-lana px-4 py-1.5 text-lg text-tinta">
                                     {challenges[result]}
-                                </span>
+                                </p>
                             )}
-                        </>
+                        </div>
+                    ) : (
+                        <p className="text-lg text-lana-suave sm:text-xl">
+                            {isFlipping
+                                ? 'La moneda está en el aire…'
+                                : !isChallengeValid
+                                    ? 'Escribe un reto para cara y otro para sello en Configuración.'
+                                    : 'Pulsa Lanzar y deja que la suerte decida.'}
+                        </p>
                     )}
                 </div>
 
                 <button
+                    type="button"
                     onClick={handleLaunch}
                     disabled={isLaunchDisabled}
-                    className="rounded-full bg-accent px-8 py-3 text-lg font-bold text-cream shadow-lg transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                    className="px-button min-w-56 bg-maiz px-10 pb-2 pt-1.5 font-display text-[2.5rem] leading-none tracking-[0.08em] text-tinta hover:bg-[#ffd966] disabled:cursor-not-allowed disabled:bg-[#8f84b8] disabled:text-noche-baja"
+                    style={isLaunchDisabled ? { ['--ledge' as string]: '#5d548a' } : undefined}
                     title={!isChallengeValid ? 'Completa ambos retos para lanzar' : ''}
                 >
-                    {isFlipping ? 'Girando...' : 'Lanzar'}
+                    {isFlipping ? 'GIRANDO…' : 'LANZAR'}
                 </button>
             </footer>
+
+            {/* Borde tejido inferior */}
+            <div className="franja w-full shrink-0" aria-hidden="true" />
 
             <SettingsDrawer
                 isOpen={isDrawerOpen}
