@@ -1,5 +1,5 @@
 // Instancia única para el sonido de impacto
-const impactAudio = new Audio('/public/sounds/sonido-moneda.MP3')
+const impactAudio = new Audio('/sounds/sonido-moneda.MP3')
 impactAudio.preload = 'auto'
 impactAudio.volume = 0.8
 

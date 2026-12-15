@@ -14,11 +14,20 @@ export interface CoinFaceSymbol {
     accent: string
 }
 
+// Cuatro tonos por moneda para dibujarla en píxeles: brillo, cuerpo, sombra y grabado.
+export interface CoinPixelPalette {
+    light: string
+    mid: string
+    dark: string
+    ink: string
+}
+
 export interface CoinPreset {
     id: string
     label: string
     material: CoinMaterial
     faceSymbols: Record<CoinFace, CoinFaceSymbol>
+    pixel: CoinPixelPalette
 }
 
 export type GroupProps = ThreeElements['group']
